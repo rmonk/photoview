@@ -15,8 +15,10 @@ import (
 
 type FaceGroup struct {
 	Model
-	Label      *string
-	ImageFaces []ImageFace `gorm:"constraint:OnDelete:CASCADE;"`
+	Label       *string
+	CoverFaceID *int        `gorm:"index"`
+	CoverFace   *ImageFace  `gorm:"foreignKey:CoverFaceID;constraint:OnDelete:SET NULL;"`
+	ImageFaces  []ImageFace `gorm:"constraint:OnDelete:CASCADE;"`
 }
 
 type ImageFace struct {

@@ -67,6 +67,7 @@
   },
   "people_page": {
     "action_label": {
+      "change_cover": "",
       "change_label": "Cambia etichetta",
       "detach_images": "Separa viso",
       "merge_face": "",
@@ -74,6 +75,7 @@
       "move_faces": "Sposta visi"
     },
     "face_group": {
+      "current_cover": "",
       "label_placeholder": "Etichetta",
       "unlabeled": "Senza etichetta",
       "unlabeled_person": "Persona senza etichetta"
@@ -113,6 +115,13 @@
           "title": "Seleziona immagini"
         },
         "title": "Muovi immagini volto"
+      },
+      "set_cover": {
+        "action": {
+          "reset": ""
+        },
+        "description": "",
+        "title": ""
       }
     },
     "recognize_unlabeled_faces_button": "Identifica facce senza etichetta",
@@ -338,7 +347,8 @@
       "action_label": {
         "detach_image": "Scollega immagine",
         "merge_face": "Unisci viso",
-        "move_face": "Sposta viso"
+        "move_face": "Sposta viso",
+        "set_cover": ""
       },
       "confirm_image_detach": "Sei sicuro di volere scollegare questa immagine?",
       "title": "Persone"

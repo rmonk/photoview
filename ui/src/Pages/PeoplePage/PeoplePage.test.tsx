@@ -31,6 +31,7 @@ describe('PeoplePage component', () => {
               id: '3',
               label: 'Person A',
               imageFaceCount: 2,
+              coverFace: null,
               imageFaces: [
                 {
                   __typename: 'ImageFace',
@@ -61,6 +62,7 @@ describe('PeoplePage component', () => {
               id: '1',
               label: 'Person B',
               imageFaceCount: 1,
+              coverFace: null,
               imageFaces: [],
             },
           ],
@@ -105,6 +107,7 @@ describe('FaceDetails component', () => {
     id: '3',
     label: null,
     imageFaceCount: 2,
+    coverFace: null,
     imageFaces: [
       {
         id: '3',
@@ -131,6 +134,47 @@ describe('FaceDetails component', () => {
     ],
     __typename: 'FaceGroup',
   }
+
+  test('renders custom coverFace when present', () => {
+    const groupWithCustomCover: myFaces_myFaceGroups = {
+      ...faceGroup,
+      coverFace: {
+        id: '99',
+        rectangle: {
+          minX: 0.1,
+          maxX: 0.2,
+          minY: 0.1,
+          maxY: 0.2,
+          __typename: 'FaceRectangle',
+        },
+        media: {
+          id: '99',
+          title: 'cover.jpg',
+          thumbnail: {
+            url: '/photo/thumbnail_cover.jpg',
+            width: 500,
+            height: 500,
+            __typename: 'MediaURL',
+          },
+          __typename: 'Media',
+        },
+        __typename: 'ImageFace',
+      },
+    }
+
+    render(
+      <MockedProvider mocks={[]} addTypename={false}>
+        <MemoryRouter>
+          <FaceGroup group={groupWithCustomCover} />
+        </MemoryRouter>
+      </MockedProvider>
+    )
+
+    expect(screen.getByRole('img')).toHaveAttribute(
+      'src',
+      'http://localhost:3000/photo/thumbnail_cover.jpg'
+    )
+  })
 
   test('unlabeled, no images', () => {
     const emptyFaceGroup: myFaces_myFaceGroups = {

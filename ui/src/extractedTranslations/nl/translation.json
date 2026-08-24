@@ -67,6 +67,7 @@
   },
   "people_page": {
     "action_label": {
+      "change_cover": "",
       "change_label": "Label wijzigen",
       "detach_images": "Gezicht loskoppelen",
       "merge_face": "Gezicht samenvoegen",
@@ -74,6 +75,7 @@
       "move_faces": "Gezichten verplaatsen"
     },
     "face_group": {
+      "current_cover": "",
       "label_placeholder": "Label",
       "unlabeled": "Zonder label",
       "unlabeled_person": "Onbekende persoon"
@@ -113,6 +115,13 @@
           "title": "Selecteer afbeeldingen"
         },
         "title": "Gezichten verplaatsen"
+      },
+      "set_cover": {
+        "action": {
+          "reset": ""
+        },
+        "description": "",
+        "title": ""
       }
     },
     "recognize_unlabeled_faces_button": "Herken onbekende gezichten",
@@ -333,7 +342,8 @@
       "action_label": {
         "detach_image": "Afbeelding loskoppelen",
         "merge_face": "Gezicht samenvoegen",
-        "move_face": "Gezicht verplaatsen"
+        "move_face": "Gezicht verplaatsen",
+        "set_cover": ""
       },
       "confirm_image_detach": "Weet je zeker dat je deze afbeelding wilt loskoppelen?",
       "title": "Personen"

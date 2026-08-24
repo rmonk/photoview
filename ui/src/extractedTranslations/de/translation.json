@@ -67,6 +67,7 @@
   },
   "people_page": {
     "action_label": {
+      "change_cover": "",
       "change_label": "Name ändern",
       "detach_images": "Bild ablösen",
       "merge_face": "",
@@ -74,6 +75,7 @@
       "move_faces": "Gesicht verschieben "
     },
     "face_group": {
+      "current_cover": "",
       "label_placeholder": "Zuordnung",
       "unlabeled": "Nicht zugeordnet",
       "unlabeled_person": ""
@@ -113,6 +115,13 @@
           "title": "Verschiebe Bilder zu Person"
         },
         "title": "Verschiebe Bilder zu Person"
+      },
+      "set_cover": {
+        "action": {
+          "reset": ""
+        },
+        "description": "",
+        "title": ""
       }
     },
     "recognize_unlabeled_faces_button": "Nicht zugeordnete Gesichter erkennen",
@@ -333,7 +342,8 @@
       "action_label": {
         "detach_image": "Bilder ablösen",
         "merge_face": "Gesichter zusammenführen",
-        "move_face": "Gesicht verschieben"
+        "move_face": "Gesicht verschieben",
+        "set_cover": ""
       },
       "confirm_image_detach": "Ablösen",
       "title": "Bilder ablösen"

@@ -31,6 +31,24 @@ export const MY_FACES_QUERY = gql`
       id
       label
       imageFaceCount
+      coverFace {
+        id
+        rectangle {
+          minX
+          maxX
+          minY
+          maxY
+        }
+        media {
+          id
+          title
+          thumbnail {
+            url
+            width
+            height
+          }
+        }
+      }
       imageFaces(paginate: { limit: 1 }) {
         id
         rectangle {
@@ -217,7 +235,7 @@ type FaceGroupProps = {
 }
 
 export const FaceGroup = ({ group }: FaceGroupProps) => {
-  const previewFace = group.imageFaces[0]
+  const previewFace = group.coverFace ?? group.imageFaces[0]
   const [editLabel, setEditLabel] = useState(false)
 
   return (
@@ -301,7 +319,7 @@ export const PeoplePage = () => {
       <ul className="flex gap-2 flex-wrap mb-6">
         <li>
           <Button
-            aria-label='Recognize unlabled faces'
+            aria-label="Recognize unlabled faces"
             disabled={recognizeUnlabeledLoading}
             onClick={() => {
               recognizeUnlabeled()
@@ -315,7 +333,7 @@ export const PeoplePage = () => {
         </li>
         <li>
           <Button
-            aria-label='Merge people'
+            aria-label="Merge people"
             onClick={() => {
               setMergeModalState(MergeFaceGroupsModalState.SelectDestination)
             }}
@@ -324,7 +342,7 @@ export const PeoplePage = () => {
           </Button>
         </li>
       </ul>
-      
+
       <FaceGroupsWrapper ref={containerElem}>{faces}</FaceGroupsWrapper>
       <PaginateLoader
         active={!finishedLoadingMore && !loading}

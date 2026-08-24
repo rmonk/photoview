@@ -67,6 +67,7 @@
   },
   "people_page": {
     "action_label": {
+      "change_cover": "",
       "change_label": "Byt märkning",
       "detach_images": "Skilj ansikte",
       "merge_face": "Slå ihop ansikte",
@@ -74,6 +75,7 @@
       "move_faces": "Flytta ansikten"
     },
     "face_group": {
+      "current_cover": "",
       "label_placeholder": "Märkning",
       "unlabeled": "Omärkt",
       "unlabeled_person": "Omärkt person"
@@ -112,6 +114,13 @@
           "next_action": "",
           "title": ""
         },
+        "title": ""
+      },
+      "set_cover": {
+        "action": {
+          "reset": ""
+        },
+        "description": "",
         "title": ""
       }
     },
@@ -333,7 +342,8 @@
       "action_label": {
         "detach_image": "",
         "merge_face": "",
-        "move_face": ""
+        "move_face": "",
+        "set_cover": ""
       },
       "confirm_image_detach": "",
       "title": ""

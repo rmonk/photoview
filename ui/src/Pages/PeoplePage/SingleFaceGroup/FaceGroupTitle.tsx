@@ -18,6 +18,7 @@ import MergeFaceGroupsModal, {
   MergeFaceGroupsModalState,
 } from './MergeFaceGroupsModal'
 import MoveImageFacesModal from './MoveImageFacesModal'
+import SetFaceCoverModal from './SetFaceCoverModal'
 import { singleFaceGroup_faceGroup } from './__generated__/singleFaceGroup'
 
 type FaceGroupTitleProps = {
@@ -35,6 +36,7 @@ const FaceGroupTitle = ({ faceGroup }: FaceGroupTitleProps) => {
   )
   const [moveModalOpen, setMoveModalOpen] = useState(false)
   const [detachModalOpen, setDetachModalOpen] = useState(false)
+  const [coverModalOpen, setCoverModalOpen] = useState(false)
 
   const [setGroupLabel, { loading: setLabelLoading }] = useMutation<
     setGroupLabel,
@@ -132,6 +134,11 @@ const FaceGroupTitle = ({ faceGroup }: FaceGroupTitleProps) => {
           setOpen={setDetachModalOpen}
           faceGroup={faceGroup}
         />
+        <SetFaceCoverModal
+          open={coverModalOpen}
+          setOpen={setCoverModalOpen}
+          faceGroup={faceGroup}
+        />
       </>
     )
   }
@@ -147,11 +154,16 @@ const FaceGroupTitle = ({ faceGroup }: FaceGroupTitleProps) => {
             </Button>
           </li>
           <li>
+            <Button onClick={() => setCoverModalOpen(true)}>
+              {t('people_page.action_label.change_cover', 'Change cover photo')}
+            </Button>
+          </li>
+          <li>
             <Button
-                onClick={() =>
-                  setMergeModalState(MergeFaceGroupsModalState.SelectDestination)
-                }
-              >
+              onClick={() =>
+                setMergeModalState(MergeFaceGroupsModalState.SelectDestination)
+              }
+            >
               {t('people_page.action_label.merge_face', 'Merge face')}
             </Button>
           </li>

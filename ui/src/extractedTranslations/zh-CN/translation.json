@@ -67,6 +67,7 @@
   },
   "people_page": {
     "action_label": {
+      "change_cover": "",
       "change_label": "修改面孔命名",
       "detach_images": "解除面孔标记",
       "merge_face": "",
@@ -74,6 +75,7 @@
       "move_faces": "移动面孔至"
     },
     "face_group": {
+      "current_cover": "",
       "label_placeholder": "名称",
       "unlabeled": "未命名",
       "unlabeled_person": "未命名人物"
@@ -113,6 +115,13 @@
           "title": "选择想移动的照片"
         },
         "title": "移动照片面孔"
+      },
+      "set_cover": {
+        "action": {
+          "reset": ""
+        },
+        "description": "",
+        "title": ""
       }
     },
     "recognize_unlabeled_faces_button": "已识别的未命名面孔",
@@ -329,7 +338,8 @@
       "action_label": {
         "detach_image": "解除面孔标记",
         "merge_face": "合并面孔",
-        "move_face": "移动面孔"
+        "move_face": "移动面孔",
+        "set_cover": ""
       },
       "confirm_image_detach": "您确认要取消该图片的面孔标记吗？",
       "title": "人物"

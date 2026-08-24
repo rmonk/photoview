@@ -372,3 +372,120 @@ func TestGetUserOwnedImageFaces(t *testing.T) {
 		}
 	})
 }
+
+func TestFaceGroupCover(t *testing.T) {
+	t.Run("set, resolve, and reset cover face", func(t *testing.T) {
+		r, ctx, _ := setupFaceMutationTest(t)
+		createFaceMutationFixtures(t, r)
+
+		testDataList := []models.ImageFace{
+			{Model: models.Model{ID: 1}, FaceGroupID: 1, MediaID: 1},
+			{Model: models.Model{ID: 2}, FaceGroupID: 1, MediaID: 2},
+		}
+		if err := r.database.Create(&testDataList).Error; err != nil {
+			t.Fatal(err)
+		}
+
+		faceGroupResolver := &faceGroupResolver{Resolver: r.Resolver}
+
+		// Initial cover face should fallback to first face (ID 1)
+		var fg models.FaceGroup
+		if err := r.database.First(&fg, 1).Error; err != nil {
+			t.Fatal(err)
+		}
+		cover, err := faceGroupResolver.CoverFace(ctx, &fg)
+		if err != nil {
+			t.Fatal("expected no error resolving initial cover face, got:", err)
+		}
+		if cover == nil || cover.ID != 1 {
+			t.Fatalf("expected initial cover face to be ID 1, got %v", cover)
+		}
+
+		// Set cover face to ID 2
+		updatedFG, err := r.SetFaceGroupCover(ctx, 1, 2)
+		if err != nil {
+			t.Fatal("expected no error setting cover face, got:", err)
+		}
+		if updatedFG.CoverFaceID == nil || *updatedFG.CoverFaceID != 2 {
+			t.Fatalf("expected CoverFaceID to be 2, got %v", updatedFG.CoverFaceID)
+		}
+
+		// Resolving CoverFace should now return ID 2
+		cover, err = faceGroupResolver.CoverFace(ctx, updatedFG)
+		if err != nil {
+			t.Fatal("expected no error resolving updated cover face, got:", err)
+		}
+		if cover == nil || cover.ID != 2 {
+			t.Fatalf("expected cover face to be ID 2, got %v", cover)
+		}
+
+		// Reset cover face
+		resetFG, err := r.ResetFaceGroupCover(ctx, 1)
+		if err != nil {
+			t.Fatal("expected no error resetting cover face, got:", err)
+		}
+		if resetFG.CoverFaceID != nil {
+			t.Fatalf("expected CoverFaceID to be nil after reset, got %v", resetFG.CoverFaceID)
+		}
+
+		// Resolving CoverFace after reset should fallback to ID 1
+		cover, err = faceGroupResolver.CoverFace(ctx, resetFG)
+		if err != nil {
+			t.Fatal("expected no error resolving cover face after reset, got:", err)
+		}
+		if cover == nil || cover.ID != 1 {
+			t.Fatalf("expected fallback cover face to be ID 1, got %v", cover)
+		}
+	})
+
+	t.Run("rejects setting cover face belonging to another group", func(t *testing.T) {
+		r, ctx, _ := setupFaceMutationTest(t)
+		createFaceMutationFixtures(t, r)
+
+		testDataList := []models.ImageFace{
+			{Model: models.Model{ID: 1}, FaceGroupID: 1, MediaID: 1},
+			{Model: models.Model{ID: 2}, FaceGroupID: 2, MediaID: 2},
+		}
+		if err := r.database.Create(&testDataList).Error; err != nil {
+			t.Fatal(err)
+		}
+
+		_, err := r.SetFaceGroupCover(ctx, 1, 2)
+		if err == nil {
+			t.Fatal("expected error when setting face from another group as cover, got nil")
+		}
+	})
+
+	t.Run("clears cover face on MoveImageFaces", func(t *testing.T) {
+		r, ctx, _ := setupFaceMutationTest(t)
+		createFaceMutationFixtures(t, r)
+
+		testDataList := []models.ImageFace{
+			{Model: models.Model{ID: 1}, FaceGroupID: 1, MediaID: 1},
+			{Model: models.Model{ID: 2}, FaceGroupID: 1, MediaID: 2},
+		}
+		if err := r.database.Create(&testDataList).Error; err != nil {
+			t.Fatal(err)
+		}
+
+		// Set cover to ID 1
+		_, err := r.SetFaceGroupCover(ctx, 1, 1)
+		if err != nil {
+			t.Fatal(err)
+		}
+
+		// Move face ID 1 to group 2
+		_, err = r.MoveImageFaces(ctx, []int{1}, 2)
+		if err != nil {
+			t.Fatal(err)
+		}
+
+		var sourceFG models.FaceGroup
+		if err := r.database.First(&sourceFG, 1).Error; err != nil {
+			t.Fatal(err)
+		}
+		if sourceFG.CoverFaceID != nil {
+			t.Fatalf("expected source group CoverFaceID to be cleared after moving cover face, got %v", sourceFG.CoverFaceID)
+		}
+	})
+}

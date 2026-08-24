@@ -19,6 +19,34 @@ test('single face group', async () => {
             __typename: 'FaceGroup',
             id: '2',
             label: 'Face Group Name',
+            coverFace: {
+              __typename: 'ImageFace',
+              id: '2',
+              rectangle: {
+                __typename: 'FaceRectangle',
+                minX: 0.265625,
+                maxX: 0.3876950144767761,
+                minY: 0.1917019933462143,
+                maxY: 0.3705289959907532,
+              },
+              media: {
+                __typename: 'Media',
+                id: '52',
+                type: 'Photo',
+                title: 'image.png',
+                thumbnail: {
+                  __typename: 'MediaURL',
+                  url: '/photo/thumbnail_image_png_OwTDG5fM.jpg',
+                  width: 1024,
+                  height: 699,
+                },
+                highRes: {
+                  __typename: 'MediaURL',
+                  url: '/photo/image_A2YB0x3z.png',
+                },
+                favorite: false,
+              },
+            },
             imageFaces: [
               {
                 __typename: 'ImageFace',
@@ -94,4 +122,6 @@ test('single face group', async () => {
   await waitFor(() => {
     expect(screen.getAllByRole('img')).toHaveLength(2)
   })
+
+  expect(screen.getByText('Change cover photo')).toBeInTheDocument()
 })
