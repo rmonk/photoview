@@ -16,6 +16,30 @@ export const SINGLE_FACE_GROUP = gql`
     faceGroup(id: $id) {
       id
       label
+      coverFace {
+        id
+        rectangle {
+          minX
+          maxX
+          minY
+          maxY
+        }
+        media {
+          id
+          type
+          title
+          blurhash
+          thumbnail {
+            url
+            width
+            height
+          }
+          highRes {
+            url
+          }
+          favorite
+        }
+      }
       imageFaces(paginate: { limit: $limit, offset: $offset }) {
         id
         rectangle {

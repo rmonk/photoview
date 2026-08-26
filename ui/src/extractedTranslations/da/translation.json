@@ -67,6 +67,7 @@
   },
   "people_page": {
     "action_label": {
+      "change_cover": "",
       "change_label": "Ændre navn",
       "detach_images": "Løsriv billeder",
       "merge_face": "",
@@ -74,6 +75,7 @@
       "move_faces": "Flyt ansigter"
     },
     "face_group": {
+      "current_cover": "",
       "label_placeholder": "Navn",
       "unlabeled": "Ikke navngivet",
       "unlabeled_person": "Ikke navngivet person"
@@ -113,6 +115,13 @@
           "title": "Vælg billeder som skal flyttes"
         },
         "title": "Flyt Ansigter"
+      },
+      "set_cover": {
+        "action": {
+          "reset": ""
+        },
+        "description": "",
+        "title": ""
       }
     },
     "recognize_unlabeled_faces_button": "Genkend ikke navngivede ansigter",
@@ -333,7 +342,8 @@
       "action_label": {
         "detach_image": "Løsriv billede",
         "merge_face": "Sammenflet person",
-        "move_face": "Flyt person"
+        "move_face": "Flyt person",
+        "set_cover": ""
       },
       "confirm_image_detach": "Er du sikker på at du vil løsrive dette billede?",
       "title": "Personer"

@@ -1,4 +1,5 @@
 import React, { useState } from 'react'
+import { useMutation } from '@apollo/client'
 import { useTranslation } from 'react-i18next'
 import { Link, useNavigate } from 'react-router-dom'
 import FaceCircleImage from '../../../Pages/PeoplePage/FaceCircleImage'
@@ -16,7 +17,11 @@ import MergeFaceGroupsModal, {
 } from '../../../Pages/PeoplePage/SingleFaceGroup/MergeFaceGroupsModal'
 import { useDetachImageFaces } from '../../../Pages/PeoplePage/SingleFaceGroup/DetachImageFacesModal'
 import MoveImageFacesModal from '../../../Pages/PeoplePage/SingleFaceGroup/MoveImageFacesModal'
-import { FaceDetails } from '../../../Pages/PeoplePage/PeoplePage'
+import {
+  FaceDetails,
+  MY_FACES_QUERY,
+} from '../../../Pages/PeoplePage/PeoplePage'
+import { SET_FACE_GROUP_COVER_MUTATION } from '../../../Pages/PeoplePage/SingleFaceGroup/SetFaceCoverModal'
 
 type PersonMoreMenuItemProps = {
   label: string
@@ -82,6 +87,17 @@ const PersonMoreMenu = ({
     refetchQueries,
   })
 
+  const [setFaceGroupCoverMutation] = useMutation(
+    SET_FACE_GROUP_COVER_MUTATION,
+    {
+      refetchQueries: [
+        {
+          query: MY_FACES_QUERY,
+        },
+      ],
+    }
+  )
+
   const modals = (
     <>
       <MergeFaceGroupsModal
@@ -130,6 +146,18 @@ const PersonMoreMenu = ({
               onClick={() => setChangeLabel(true)}
               className="border-b"
               label={t('people_page.action_label.change_label', 'Change label')}
+            />
+            <PersonMoreMenuItem
+              onClick={() =>
+                setFaceGroupCoverMutation({
+                  variables: {
+                    faceGroupID: face.faceGroup.id,
+                    imageFaceID: face.id,
+                  },
+                })
+              }
+              className="border-b"
+              label={t('sidebar.people.action_label.set_cover', 'Set as cover')}
             />
             <PersonMoreMenuItem
               onClick={() =>

@@ -16,6 +16,58 @@ import (
 	"gorm.io/gorm"
 )
 
+// CoverFace is the resolver for the coverFace field.
+func (r *faceGroupResolver) CoverFace(ctx context.Context, obj *models.FaceGroup) (*models.ImageFace, error) {
+	db := r.DB(ctx)
+	user := auth.UserFromContext(ctx)
+	if user == nil {
+		return nil, errors.New("unauthorized")
+	}
+
+	if face_detection.GlobalFaceDetector == nil {
+		return nil, ErrFaceDetectorNotInitialized
+	}
+
+	if err := user.FillAlbums(db); err != nil {
+		return nil, err
+	}
+
+	userAlbumIDs := make([]int, len(user.Albums))
+	for i, album := range user.Albums {
+		userAlbumIDs[i] = album.ID
+	}
+
+	if obj.CoverFaceID != nil {
+		var coverFace models.ImageFace
+		err := db.
+			Joins("Media").
+			Where("image_faces.id = ?", *obj.CoverFaceID).
+			Where(faceGroupIDIsQuestion, obj.ID).
+			Where("album_id IN (?)", userAlbumIDs).
+			First(&coverFace).Error
+		if err == nil {
+			return &coverFace, nil
+		}
+	}
+
+	// Fallback to first face
+	var firstFace models.ImageFace
+	err := db.
+		Joins("Media").
+		Where(faceGroupIDIsQuestion, obj.ID).
+		Where("album_id IN (?)", userAlbumIDs).
+		Order("image_faces.id ASC").
+		First(&firstFace).Error
+	if err != nil {
+		if errors.Is(err, gorm.ErrRecordNotFound) {
+			return nil, nil
+		}
+		return nil, err
+	}
+
+	return &firstFace, nil
+}
+
 // ImageFaces is the resolver for the imageFaces field.
 func (r *faceGroupResolver) ImageFaces(ctx context.Context, obj *models.FaceGroup, paginate *models.Pagination) ([]*models.ImageFace, error) {
 	db := r.DB(ctx)
@@ -140,6 +192,75 @@ func (r *mutationResolver) SetFaceGroupLabel(ctx context.Context, faceGroupID in
 	return faceGroup, nil
 }
 
+// SetFaceGroupCover is the resolver for the setFaceGroupCover field.
+func (r *mutationResolver) SetFaceGroupCover(ctx context.Context, faceGroupID int, imageFaceID int) (*models.FaceGroup, error) {
+	db := r.DB(ctx)
+	user := auth.UserFromContext(ctx)
+	if user == nil {
+		return nil, errors.New("unauthorized")
+	}
+
+	if face_detection.GlobalFaceDetector == nil {
+		return nil, ErrFaceDetectorNotInitialized
+	}
+
+	faceGroup, err := userOwnedFaceGroup(db, user, faceGroupID)
+	if err != nil {
+		return nil, err
+	}
+
+	userOwnedFaces, err := getUserOwnedImageFaces(db, user, []int{imageFaceID})
+	if err != nil {
+		return nil, err
+	}
+
+	if len(userOwnedFaces) == 0 {
+		return nil, errors.New("image face not found or not owned")
+	}
+
+	if userOwnedFaces[0].FaceGroupID != faceGroup.ID {
+		return nil, errors.New("image face does not belong to the face group")
+	}
+
+	res := db.Model(faceGroup).
+		Where("id = (SELECT face_group_id FROM image_faces WHERE id = ?)", imageFaceID).
+		Update("cover_face_id", imageFaceID)
+	if res.Error != nil {
+		return nil, res.Error
+	}
+	if res.RowsAffected == 0 {
+		return nil, errors.New("image face does not belong to the face group")
+	}
+
+	faceGroup.CoverFaceID = &imageFaceID
+	return faceGroup, nil
+}
+
+// ResetFaceGroupCover is the resolver for the resetFaceGroupCover field.
+func (r *mutationResolver) ResetFaceGroupCover(ctx context.Context, faceGroupID int) (*models.FaceGroup, error) {
+	db := r.DB(ctx)
+	user := auth.UserFromContext(ctx)
+	if user == nil {
+		return nil, errors.New("unauthorized")
+	}
+
+	if face_detection.GlobalFaceDetector == nil {
+		return nil, ErrFaceDetectorNotInitialized
+	}
+
+	faceGroup, err := userOwnedFaceGroup(db, user, faceGroupID)
+	if err != nil {
+		return nil, err
+	}
+
+	if err := db.Model(faceGroup).Update("cover_face_id", nil).Error; err != nil {
+		return nil, err
+	}
+
+	faceGroup.CoverFaceID = nil
+	return faceGroup, nil
+}
+
 // CombineFaceGroups is the resolver for the combineFaceGroups field.
 func (r *mutationResolver) CombineFaceGroups(ctx context.Context, destinationFaceGroupID int, sourceFaceGroupIDs []int) (*models.FaceGroup, error) {
 	db := r.DB(ctx)
@@ -212,6 +333,20 @@ func (r *mutationResolver) CombineFaceGroups(ctx context.Context, destinationFac
 		if err != nil {
 			return err
 		}
+
+		if destinationFaceGroup.CoverFaceID != nil {
+			var coverCount int64
+			tx.Model(&models.ImageFace{}).
+				Where("id = ? AND face_group_id = ?", *destinationFaceGroup.CoverFaceID, destinationFaceGroup.ID).
+				Count(&coverCount)
+			if coverCount == 0 {
+				if err := tx.Model(destinationFaceGroup).Update("cover_face_id", nil).Error; err != nil {
+					return err
+				}
+				destinationFaceGroup.CoverFaceID = nil
+			}
+		}
+
 		return nil
 	})
 
@@ -276,6 +411,13 @@ func (r *mutationResolver) MoveImageFaces(ctx context.Context, imageFaceIDs []in
 			Model(&models.ImageFace{}).
 			Where("id IN (?)", userOwnedImageFaceIDs).
 			Update("face_group_id", destFaceGroup.ID).Error; err != nil {
+			return err
+		}
+
+		if err := tx.
+			Model(&models.FaceGroup{}).
+			Where("cover_face_id IN (?)", userOwnedImageFaceIDs).
+			Update("cover_face_id", nil).Error; err != nil {
 			return err
 		}
 
@@ -358,6 +500,13 @@ func (r *mutationResolver) DetachImageFaces(ctx context.Context, imageFaceIDs []
 			Model(&models.ImageFace{}).
 			Where("id IN (?)", userOwnedImageFaceIDs).
 			Update("face_group_id", newFaceGroup.ID).Error; err != nil {
+			return err
+		}
+
+		if err := tx.
+			Model(&models.FaceGroup{}).
+			Where("cover_face_id IN (?)", userOwnedImageFaceIDs).
+			Update("cover_face_id", nil).Error; err != nil {
 			return err
 		}
 

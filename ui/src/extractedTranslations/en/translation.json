@@ -67,6 +67,7 @@
   },
   "people_page": {
     "action_label": {
+      "change_cover": "Change cover photo",
       "change_label": "Change label",
       "detach_images": "Detach face",
       "merge_face": "Merge face",
@@ -74,6 +75,7 @@
       "move_faces": "Move faces"
     },
     "face_group": {
+      "current_cover": "Current Cover",
       "label_placeholder": "Label",
       "unlabeled": "Unlabeled",
       "unlabeled_person": "Unlabeled person"
@@ -113,6 +115,13 @@
           "title": "Select images to move"
         },
         "title": "Move Image Faces"
+      },
+      "set_cover": {
+        "action": {
+          "reset": "Reset to default"
+        },
+        "description": "Choose a photo to use as the profile icon for this person",
+        "title": "Change Cover Photo"
       }
     },
     "recognize_unlabeled_faces_button": "Recognize unlabeled faces",
@@ -333,7 +342,8 @@
       "action_label": {
         "detach_image": "Detach image",
         "merge_face": "Merge face",
-        "move_face": "Move face"
+        "move_face": "Move face",
+        "set_cover": "Set as cover"
       },
       "confirm_image_detach": "Are you sure you want to detach this image?",
       "title": "People"

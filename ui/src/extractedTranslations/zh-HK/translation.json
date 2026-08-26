@@ -67,6 +67,7 @@
   },
   "people_page": {
     "action_label": {
+      "change_cover": "",
       "change_label": "",
       "detach_images": "",
       "merge_face": "",
@@ -74,6 +75,7 @@
       "move_faces": ""
     },
     "face_group": {
+      "current_cover": "",
       "label_placeholder": "名稱",
       "unlabeled": "未命名",
       "unlabeled_person": "未命名人物"
@@ -113,6 +115,13 @@
           "title": "選擇想移動的相片"
         },
         "title": "移動相片臉孔"
+      },
+      "set_cover": {
+        "action": {
+          "reset": ""
+        },
+        "description": "",
+        "title": ""
       }
     },
     "recognize_unlabeled_faces_button": "已識別的未命名臉孔",
@@ -328,7 +337,8 @@
       "action_label": {
         "detach_image": "",
         "merge_face": "",
-        "move_face": ""
+        "move_face": "",
+        "set_cover": ""
       },
       "confirm_image_detach": "",
       "title": ""

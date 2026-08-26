@@ -67,6 +67,7 @@
   },
   "people_page": {
     "action_label": {
+      "change_cover": "",
       "change_label": "",
       "detach_images": "",
       "merge_face": "",
@@ -74,6 +75,7 @@
       "move_faces": ""
     },
     "face_group": {
+      "current_cover": "",
       "label_placeholder": "Etiqueta",
       "unlabeled": "Sin etiquetar",
       "unlabeled_person": ""
@@ -112,6 +114,13 @@
           "next_action": "",
           "title": ""
         },
+        "title": ""
+      },
+      "set_cover": {
+        "action": {
+          "reset": ""
+        },
+        "description": "",
         "title": ""
       }
     },
@@ -338,7 +347,8 @@
       "action_label": {
         "detach_image": "",
         "merge_face": "",
-        "move_face": ""
+        "move_face": "",
+        "set_cover": ""
       },
       "confirm_image_detach": "",
       "title": ""

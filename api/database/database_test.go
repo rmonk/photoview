@@ -32,3 +32,13 @@ func TestMigrateDatabaseAddsShareTokenLabel(t *testing.T) {
 	require.True(t, db.Migrator().HasColumn(&models.ShareToken{}, "label"))
 	require.False(t, db.Migrator().HasIndex(&models.ShareToken{}, "Label"))
 }
+
+func TestMigrateDatabaseFaceGroupCover(t *testing.T) {
+	db, err := gorm.Open(sqlite.Open("file::memory:?cache=shared"), &gorm.Config{})
+	require.NoError(t, err)
+
+	require.NoError(t, database.MigrateDatabase(db))
+	require.True(t, db.Migrator().HasTable(&models.FaceGroup{}))
+	require.True(t, db.Migrator().HasTable(&models.ImageFace{}))
+	require.True(t, db.Migrator().HasColumn(&models.FaceGroup{}, "cover_face_id"))
+}

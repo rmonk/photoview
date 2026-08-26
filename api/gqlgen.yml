@@ -60,6 +60,8 @@ models:
     fields:
       imageFaces:
         resolver: true
+      coverFace:
+        resolver: true
   ImageFace:
     model: github.com/photoview/photoview/api/graphql/models.ImageFace
     fields:

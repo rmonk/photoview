@@ -67,6 +67,7 @@
   },
   "people_page": {
     "action_label": {
+      "change_cover": "",
       "change_label": "Zmień etykietę",
       "detach_images": "Odłącz twarz",
       "merge_face": "",
@@ -74,6 +75,7 @@
       "move_faces": "Przenieś twarze"
     },
     "face_group": {
+      "current_cover": "",
       "label_placeholder": "Etykieta",
       "unlabeled": "Nieoznakowany",
       "unlabeled_person": "Nieoznakowana osoba"
@@ -113,6 +115,13 @@
           "title": "Wybierz obrazy do przeniesienia"
         },
         "title": "Przenieś twarze z obrazu"
+      },
+      "set_cover": {
+        "action": {
+          "reset": ""
+        },
+        "description": "",
+        "title": ""
       }
     },
     "recognize_unlabeled_faces_button": "Rozpoznaj nieoznakowane twarze",
@@ -343,7 +352,8 @@
       "action_label": {
         "detach_image": "Odłącz zdjęcie",
         "merge_face": "Połącz twarz",
-        "move_face": "Przesuń twarz"
+        "move_face": "Przesuń twarz",
+        "set_cover": ""
       },
       "confirm_image_detach": "Czy na pewno chcesz odłączyć to zdjęcie?",
       "title": "Ludzie"

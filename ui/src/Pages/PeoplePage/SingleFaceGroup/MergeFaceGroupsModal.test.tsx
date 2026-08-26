@@ -47,7 +47,7 @@ vi.mock('./SelectFaceGroupTable', () => ({
     ),
 }))
 
-const mockFaceGroups = ["Alice", "Bob", "Charlie", "David", "Felix"].map((name, index) => { return { __typename: 'FaceGroup', id: index.toString(), label: name, imageFaceCount: 0, imageFaces: [] }})
+const mockFaceGroups = ["Alice", "Bob", "Charlie", "David", "Felix"].map((name, index) => { return { __typename: 'FaceGroup', id: index.toString(), label: name, imageFaceCount: 0, coverFace: null, imageFaces: [] }})
 
 const myFacesMock = {
     request: { query: MY_FACES_QUERY },
