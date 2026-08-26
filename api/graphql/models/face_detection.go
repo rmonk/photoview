@@ -17,7 +17,7 @@ type FaceGroup struct {
 	Model
 	Label       *string
 	CoverFaceID *int        `gorm:"index"`
-	CoverFace   *ImageFace  `gorm:"foreignKey:CoverFaceID"`
+	CoverFace   *ImageFace  `gorm:"foreignKey:CoverFaceID;constraint:-"`
 	ImageFaces  []ImageFace `gorm:"constraint:OnDelete:CASCADE;"`
 }
 
