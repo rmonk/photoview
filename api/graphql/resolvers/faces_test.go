@@ -24,7 +24,7 @@ func setupFaceMutationTest(t *testing.T) (*mutationResolver, context.Context, *m
 		t.Fatal("register user error:", err)
 	}
 
-	if err := db.AutoMigrate(&models.ImageFace{}, &models.FaceGroup{}, &models.Media{}, &models.Album{}); err != nil {
+	if err := db.AutoMigrate(&models.User{}, &models.ImageFace{}, &models.FaceGroup{}, &models.Media{}, &models.Album{}); err != nil {
 		t.Fatal("automigrate error:", err)
 	}
 
@@ -45,6 +45,13 @@ func createFaceMutationFixtures(t *testing.T, r *mutationResolver) {
 	testAlbum := models.Album{Title: "Test Album", Path: "/test-album"}
 	if err := db.Create(&testAlbum).Error; err != nil {
 		t.Fatal(err)
+	}
+
+	var users []models.User
+	if err := db.Find(&users).Error; err == nil {
+		for i := range users {
+			_ = db.Model(&users[i]).Association("Albums").Append(&testAlbum)
+		}
 	}
 
 	testMedia := []models.Media{

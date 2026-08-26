@@ -13,10 +13,9 @@ on:
 
 permissions:
   contents: read
-  packages: write
 
 env:
-  IS_PUSHING_IMAGES: true # Switch on when pushing images with forked repos.
+  IS_PUSHING_IMAGES: ${{ github.event_name != 'pull_request' }}
   DOCKER_REGISTRY: ${{ github.repository != 'photoview/photoview' && 'ghcr.io/' || '' }}
   DOCKER_USERNAME: viktorstrate
   DOCKER_PASSWORD: ${{ secrets.DOCKER_PASSWORD }}
@@ -69,6 +68,9 @@ jobs:
   build:
     name: Build Docker Image
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
     needs: prepare
     strategy:
       fail-fast: false

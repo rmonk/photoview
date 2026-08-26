@@ -222,8 +222,14 @@ func (r *mutationResolver) SetFaceGroupCover(ctx context.Context, faceGroupID in
 		return nil, errors.New("image face does not belong to the face group")
 	}
 
-	if err := db.Model(faceGroup).Update("cover_face_id", imageFaceID).Error; err != nil {
-		return nil, err
+	res := db.Model(faceGroup).
+		Where("id = (SELECT face_group_id FROM image_faces WHERE id = ?)", imageFaceID).
+		Update("cover_face_id", imageFaceID)
+	if res.Error != nil {
+		return nil, res.Error
+	}
+	if res.RowsAffected == 0 {
+		return nil, errors.New("image face does not belong to the face group")
 	}
 
 	faceGroup.CoverFaceID = &imageFaceID
